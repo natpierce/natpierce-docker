@@ -3,12 +3,14 @@ services:
     image: xiyu505/natpierce:latest
     container_name: natpierce
     restart: always
-    privileged: true
     network_mode: host
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
     environment:
       webdkh: "33272"
     volumes:
       - data:/natpierce
 volumes:
   data:
-  
